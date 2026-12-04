@@ -59,7 +59,7 @@ public class DiscoverActivity extends Activity implements Sports.Listener, HomeD
             DIM = Color.argb(110, 255, 255, 255), ACCENT = Color.rgb(110, 168, 255), LIVE = Color.rgb(255, 69, 58);
     /** Apps that lead the apps row when installed. */
     private static final List<String> FIRST_APPS = Arrays.asList(
-            "com.nuvio.tv", "com.nuvio.app", "com.debrify.app.personal", "com.debrify.app", "com.dreamplayer.personal",
+            "com.nuvio.tv.flavoured", "com.nuvio.tv", "com.nuvio.app", "com.debrify.app.personal", "com.debrify.app", "com.dreamplayer.personal",
             "ar.tvplayer.tv", "com.amazon.amazonvideo.livingroom", "com.netflix.ninja", "com.google.android.youtube.tv");
 
     private final Handler main = new Handler(Looper.getMainLooper());

@@ -43,6 +43,7 @@
             <data android:scheme="content" android:host="android.media.tv" />
         </intent>
         <!-- Nuvio: the picks open there by their TMDB id (nuvio://tmdb/movie/<id>) -->
+        <package android:name="com.nuvio.tv.flavoured" />
         <package android:name="com.nuvio.tv" />
         <package android:name="com.nuvio.app" />
         <package android:name="ar.tvplayer.tv" />

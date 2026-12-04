@@ -608,7 +608,10 @@ final class Recs {
     private static volatile String nuvioPkg;
     private static volatile long nuvioAt;
 
-    /** The package that opens nuvio:// links (com.nuvio.tv, or the Play Store build com.nuvio.app), or null. */
+    /** Our own Nuvio build: when it's on the TV, links open there, not in the stock Nuvio next to it. */
+    static final String OWN_NUVIO = "com.nuvio.tv.flavoured";
+
+    /** The package that opens nuvio:// links (our own Nuvio first, then com.nuvio.tv / com.nuvio.app), or null. */
     static String nuvio(Context c) {
         long now = System.currentTimeMillis();
         if (now - nuvioAt < 60_000L && now >= nuvioAt) return nuvioPkg;   // looked up at most once a minute
@@ -618,10 +621,13 @@ final class Recs {
                     android.net.Uri.parse("nuvio://tmdb/movie/550")).addCategory(android.content.Intent.CATEGORY_BROWSABLE);
             List<android.content.pm.ResolveInfo> list = c.getPackageManager().queryIntentActivities(probe, 0);
             for (android.content.pm.ResolveInfo r : list) {
-                if (r.activityInfo != null && !c.getPackageName().equals(r.activityInfo.packageName)) {
-                    found = r.activityInfo.packageName;
+                if (r.activityInfo == null || c.getPackageName().equals(r.activityInfo.packageName)) continue;
+                String pkg = r.activityInfo.packageName;
+                if (OWN_NUVIO.equals(pkg)) {
+                    found = pkg;
                     break;
                 }
+                if (found == null) found = pkg;
             }
         } catch (RuntimeException ignored) {
         }

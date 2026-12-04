@@ -82,6 +82,7 @@ final class HomeApps {
      * (YouTube); empty = the art's colors as they are. Last, a visual size tweak for the logo. Edit freely.
      */
     private static final String[][] SHELF = {
+        {"nuvio", "Nuvio", "com.nuvio.tv.flavoured", "7C5CFF", "", "1"}, // our own Nuvio build, first
         {"nuvio", "Nuvio", "com.nuvio.tv", "7C5CFF", "", "1"},
         {"nuvio", "Nuvio", "com.nuvio.app", "7C5CFF", "", "1"},          // Nuvio's Play Store build
         {"tivimate", "TiviMate", "ar.tvplayer.tv", "1E88E5", "", "1"},
@@ -170,7 +171,13 @@ final class HomeApps {
         if (custom != null) return custom;
         List<String> out = new ArrayList<>();
         PackageManager pm = c.getPackageManager();
-        for (String[] d : SHELF) if (out.size() < MAX_SHELF && launchIntent(pm, d[2]) != null) out.add(d[2]);
+        java.util.Set<String> keys = new java.util.HashSet<>();   // one tile per app (our Nuvio wins over the stock one)
+        for (String[] d : SHELF) {
+            if (out.size() < MAX_SHELF && !keys.contains(d[0]) && launchIntent(pm, d[2]) != null) {
+                out.add(d[2]);
+                keys.add(d[0]);
+            }
+        }
         return out;
     }
 
